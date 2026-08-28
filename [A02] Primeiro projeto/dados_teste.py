@@ -2,7 +2,7 @@
 
 import streamlit as st  # A biblioteca que transforma Python em Site Web
 import joblib           # A ferramenta para carregar o "cérebro" da IA que salvamos antes
-import numpy as np      # Ferramenta para organizar os dados numéricos
+import pandas as pd
 
 # 1. Configurando a aba do navegador
 # page_title: O nome que aparece na aba lá em cima (como no Google ou Facebook)
@@ -18,7 +18,6 @@ st.markdown("Insira os dados do cliente para verificar o risco de cancelamento."
 # Carregando os arquivos .pkl que geramos no outro script. O site NÃO está treinando a IA de novo. 
 # Ele está apenas LENDO o que já foi aprendido. É instantâneo.
 modelo = joblib.load('modelo_churn_v1.pkl')      # Carrega as regras de decisão (Random Forest)
-scaler = joblib.load('padronizador_v1.pkl')      # Carrega a régua matemática (StandardScaler)
 
 
 #----------------------ETAPA 3: CRIANDO A INTERFACE DE ENTRADA (FORMULÁRIO)----------------------
@@ -45,15 +44,16 @@ with col2:
 # O código dentro do 'if' só roda quando o botão é clicado
 if st.button("🔍 Analisar Risco"):
     
-    # --- PASSO CRUCIAL: O Tradutor (Scaler) ---
-    # O usuário digitou "70 reais". A IA aprendeu com números normalizados (ex: 0.5). Precisamos usar o MESMO scaler do treino para traduzir o dado novo.
-    # Os colchetes duplos [[ ]] são necessários porque a IA espera uma tabela, não um número solto.
-    dados = scaler.transform([[tempo, valor, queixas]])
+    dados = pd.DataFrame([{
+        'tempo_contrato': tempo,
+        'valor_mensal': valor,
+        'reclamacoes': queixas,
+    }])
     
     # --- A Previsão de Probabilidade ---
     # predict_proba: Em vez de só responder "Sim" ou "Não", a IA diz a CERTEZA dela. Retorna algo como: [0.20, 0.80] -> (20% de ficar, 80% de sair).
     # Pegamos o [0][1] para ver a chance da classe 1 (Cancelamento).
-    probabilidade = modelo.predict_proba(dados)[0][1]
+    probabilidade = modelo.predict_proba(dados)[0, 1]
 
 
 #----------------------ETAPA 5: FEEDBACK DE NEGÓCIOS----------------------
