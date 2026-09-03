@@ -32,7 +32,7 @@ import seaborn as sns
 
 #-------------ETAPA 2.1: CRIAR UM DICIONÁRIO COM DADOS BRUTOS PARA SEREM ANALISADOS (SOMENTE DEPOIS QUE FINALIZAR A PRIMEIRA ETAPA)-------------
 # Antes: Digitávamos um dicionário pequeno na mão.
-# Agora: Lemos um arquivo CSV com 500 clientes (gerado pelo script anterior).
+# Agora: Lemos o arquivo CSV com os clientes já preparado para a aula.
 
 try:
     print("Carregando arquivo 'churn_data.csv'...")
@@ -41,7 +41,7 @@ try:
     
 except FileNotFoundError:
     print("ERRO: O arquivo 'churn_data.csv' não foi encontrado na pasta!")
-    print("Dica: Rode o script gerador de dados primeiro.")
+    print("Dica: Verifique se o arquivo de dados está na mesma pasta deste script.")
     exit() # Para o programa se não tiver arquivo
 
 
